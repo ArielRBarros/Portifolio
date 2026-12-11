@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { aboutTabs, hobbies } from "../data/about.js";
 import useTypewriter from "../hooks/useTypewriter.js";
+import TypewriterText from "../components/TypewriterText.jsx";
 import "../styles/about.css";
 
 function TerminalBody({ lines }) {
@@ -80,13 +81,18 @@ export default function AboutMe() {
           <h2 className="about-title">
             Olá, me chamo <strong>Ariel</strong>
           </h2>
-          <p className="about-role">
-            Desenvolvedor Front-End <span>·</span> Estudante de Sistemas de Informação
-          </p>
-          <p className="about-lead">
-            Sou uma pessoa extremamente motivada e otimista nata, dedicada a escrever código claro,
-            conciso e robusto que realmente funcione. Busco sempre aprender e melhorar.
-          </p>
+          <TypewriterText
+            as="p"
+            className="about-role"
+            speed={18}
+            text="Desenvolvedor Front-End · Estudante de Sistemas de Informação"
+          />
+          <TypewriterText
+            as="p"
+            className="about-lead"
+            speed={13}
+            text="Sou uma pessoa extremamente motivada e otimista nata, dedicada a escrever código claro, conciso e robusto que realmente funcione. Busco sempre aprender e melhorar."
+          />
           <ul className="about-meta">
             <li>
               <img src="/assets/icon-map-pin.svg" alt="" /> Brasil

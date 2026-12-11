@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import TypewriterText from "../components/TypewriterText.jsx";
 import "../styles/home.css";
 
 const stack = ["HTML", "CSS", "JS", "REACT"];
@@ -34,10 +35,12 @@ export default function Home() {
           <p className="home-subtitle">
             Olá, me chamo <strong>Ariel R. Barros</strong>.
           </p>
-          <p className="home-lead">
-            Ajudo empresas a crescerem criando experiências web incríveis. Se você procura um
-            desenvolvedor que gosta de entregar resultados, vamos conversar.
-          </p>
+          <TypewriterText
+            as="p"
+            className="home-lead"
+            speed={16}
+            text="Ajudo empresas a crescerem criando experiências web incríveis. Se você procura um desenvolvedor que gosta de entregar resultados, vamos conversar."
+          />
 
           <div className="home-actions">
             <Link to="/projetos" className="home-btn is-primary">

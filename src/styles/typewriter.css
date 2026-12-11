@@ -1,0 +1,52 @@
+/* =========================================================
+   typewriter.css - Texto digitado ao rolar (estilo terminal)
+   ========================================================= */
+
+.typewriter {
+    display: grid;
+}
+
+.typewriter > * {
+    grid-area: 1 / 1;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Texto completo, invisível, só para reservar o espaço final. */
+.typewriter-ghost {
+    visibility: hidden;
+}
+
+.typewriter-live {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.typewriter-cursor {
+    display: inline-block;
+    margin-left: 2px;
+    color: var(--brand-1);
+    animation: typewriter-blink 1s steps(1) infinite;
+}
+
+@keyframes typewriter-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .typewriter-cursor {
+        animation: none;
+    }
+}

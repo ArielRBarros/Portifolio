@@ -1,6 +1,7 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { skillGroups, stackSlides } from "../data/skills.js";
+import TypewriterText from "../components/TypewriterText.jsx";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -12,8 +13,14 @@ export default function Skills() {
     <section className="skills-page">
       <header className="skills-header" data-aos="fade-up">
         <span className="skills-eyebrow">&lt;skills /&gt;</span>
-        <h1>Skills</h1>
-        <p>Tecnologias que aparecem nos meus repositórios e que rodam este portfólio.</p>
+        <h1>
+          <TypewriterText text="Skills" speed={40} />
+        </h1>
+        <TypewriterText
+          as="p"
+          speed={14}
+          text="Tecnologias que aparecem nos meus repositórios e que rodam este portfólio."
+        />
       </header>
 
       <div className="skills-board">
@@ -46,8 +53,10 @@ export default function Skills() {
       <section className="skills-detail">
         <header className="skills-detail-header">
           <span className="skills-eyebrow">&lt;em-detalhe /&gt;</span>
-          <h2>Stack em detalhe</h2>
-          <p>Um resumo do que cada tecnologia já rendeu em projetos.</p>
+          <h2>
+            <TypewriterText text="Stack em detalhe" speed={32} />
+          </h2>
+          <TypewriterText as="p" speed={14} text="Um resumo do que cada tecnologia já rendeu em projetos." />
         </header>
 
         <div className="skills-carousel" data-aos="zoom-in">
