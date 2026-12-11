@@ -1,6 +1,16 @@
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import useIsMobile from "../hooks/useIsMobile.js";
 
 const navClass = ({ isActive }) => (isActive ? "is-active" : undefined);
+
+const navItems = [
+  { id: "inicio", to: "/", label: "Inicio" },
+  { id: "sobre-mim", to: "/sobre-mim", label: "Sobre mim" },
+  { id: "skills", to: "/skills", label: "Skills" },
+  { id: "projetos", to: "/projetos", label: "Projetos" },
+  { id: "contato", to: "/contato", label: "Contato" },
+];
 
 const socials = [
   {
@@ -13,6 +23,48 @@ const socials = [
 ];
 
 export default function Header() {
+  const isMobile = useIsMobile();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [activeSection, setActiveSection] = useState("inicio");
+
+  const onMobileHome = isMobile && location.pathname === "/";
+
+  // Scroll-spy: destaca no menu o bloco visível na página única.
+  useEffect(() => {
+    if (!onMobileHome) return;
+
+    const sections = navItems
+      .map((item) => document.getElementById(item.id))
+      .filter(Boolean);
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [onMobileHome]);
+
+  useEffect(() => {
+    if (isMobile && location.hash) setActiveSection(location.hash.slice(1));
+  }, [isMobile, location.hash]);
+
+  function handleSectionClick(event, id) {
+    if (location.pathname !== "/") return; // deixa o Link navegar até a página única
+
+    event.preventDefault();
+    const element = document.getElementById(id);
+    if (element) element.scrollIntoView({ behavior: "smooth", block: "start" });
+    navigate(`/#${id}`, { replace: true });
+  }
+
   return (
     <header id="menu-container">
       <div className="menu">
@@ -22,21 +74,22 @@ export default function Header() {
           </Link>
 
           <div className="links">
-            <NavLink to="/" end className={navClass}>
-              Inicio
-            </NavLink>
-            <NavLink to="/sobre-mim" className={navClass}>
-              Sobre mim
-            </NavLink>
-            <NavLink to="/skills" className={navClass}>
-              Skills
-            </NavLink>
-            <NavLink to="/projetos" className={navClass}>
-              Projetos
-            </NavLink>
-            <NavLink to="/contato" className={navClass}>
-              Contato
-            </NavLink>
+            {navItems.map((item) =>
+              isMobile ? (
+                <Link
+                  key={item.to}
+                  to={`/#${item.id}`}
+                  className={activeSection === item.id ? "is-active" : undefined}
+                  onClick={(event) => handleSectionClick(event, item.id)}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <NavLink key={item.to} to={item.to} end={item.to === "/"} className={navClass}>
+                  {item.label}
+                </NavLink>
+              )
+            )}
           </div>
 
           <div className="social-links">

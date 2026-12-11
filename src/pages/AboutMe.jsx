@@ -55,7 +55,7 @@ function AboutPhoto() {
       ref={photoRef}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      data-reveal
+      data-aos="fade-left"
     >
       <div className="about-photo-frame">
         <img src="/assets/about-me-img.jpg" alt="Ariel R. Barros" />
@@ -75,7 +75,7 @@ export default function AboutMe() {
   return (
     <section className="about-me">
       <div className="about-shell">
-        <header className="about-hero">
+        <header className="about-hero" data-aos="fade-up">
           <span className="about-eyebrow">&lt;sobre-mim /&gt;</span>
           <h2 className="about-title">
             Olá, me chamo <strong>Ariel</strong>
@@ -104,7 +104,7 @@ export default function AboutMe() {
         </header>
 
         <div className="about-grid">
-          <div className="about-terminal" data-reveal>
+          <div className="about-terminal" data-aos="fade-right">
             <div className="terminal-bar">
               <span className="terminal-dot is-red" aria-hidden="true" />
               <span className="terminal-dot is-yellow" aria-hidden="true" />
@@ -133,7 +133,7 @@ export default function AboutMe() {
           <aside className="about-side">
             <AboutPhoto />
 
-            <div className="about-hobbies" data-reveal>
+            <div className="about-hobbies" data-aos="fade-up" data-aos-delay="100">
               <h3>Fora do código</h3>
               <ul>
                 {hobbies.map((hobby) => (
@@ -144,7 +144,7 @@ export default function AboutMe() {
           </aside>
         </div>
 
-        <blockquote className="about-quote" data-reveal>
+        <blockquote className="about-quote" data-aos="fade-up">
           <p>
             Gosto de ter minhas perspectivas e crenças desafiadas para que eu possa enxergar o mundo
             com novos olhos.

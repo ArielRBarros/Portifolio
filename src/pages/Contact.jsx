@@ -70,13 +70,13 @@ export default function Contact() {
 
   return (
     <section className="form-content">
-      <div className="form-title" data-reveal>
+      <div className="form-title" data-aos="fade-up">
         <h2>Contato</h2>
         <p>Atualmente estou disponível para trabalhos freelance.</p>
       </div>
 
       <div className="contact-grid">
-        <form id="form" className="contact-form" onSubmit={handleSubmit} noValidate data-reveal>
+        <form id="form" className="contact-form" onSubmit={handleSubmit} noValidate data-aos="fade-right">
           <div className="contact-channels" role="group" aria-label="Canal de envio">
             <button
               type="button"
@@ -133,7 +133,7 @@ export default function Contact() {
           </button>
         </form>
 
-        <aside className="contact-side" data-reveal>
+        <aside className="contact-side" data-aos="fade-left">
           <div className="contact-card contact-status-card">
             <span className="contact-status-dot" aria-hidden="true" />
             <div>

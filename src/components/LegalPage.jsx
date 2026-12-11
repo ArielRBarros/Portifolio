@@ -11,7 +11,7 @@ export default function LegalPage({ title, sections }) {
       </div>
       <div className="politicas">
         {sections.map((section) => (
-          <section id={section.id} key={section.id} data-reveal>
+          <section id={section.id} key={section.id} data-aos="fade-up">
             <h2>{section.heading}</h2>
             {section.body}
           </section>

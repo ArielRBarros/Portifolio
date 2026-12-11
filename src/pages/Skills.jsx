@@ -10,7 +10,7 @@ import "../styles/skills.css";
 export default function Skills() {
   return (
     <section className="skills-page">
-      <header className="skills-header">
+      <header className="skills-header" data-aos="fade-up">
         <span className="skills-eyebrow">&lt;skills /&gt;</span>
         <h1>Skills</h1>
         <p>Tecnologias que aparecem nos meus repositórios e que rodam este portfólio.</p>
@@ -18,21 +18,28 @@ export default function Skills() {
 
       <div className="skills-board">
         {skillGroups.map((group, index) => (
-          <article className="skills-group" key={group.id} data-reveal>
-            <header className="skills-group-header">
-              <span className="skills-group-index">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{group.title}</h3>
-            </header>
-            <p className="skills-group-description">{group.description}</p>
-            <ul className="skills-chips">
-              {group.items.map((item) => (
-                <li key={item.name}>
-                  {item.icon && <img src={item.icon} alt="" />}
-                  {item.name}
-                </li>
-              ))}
-            </ul>
-          </article>
+          <div
+            className="skills-group-wrap"
+            key={group.id}
+            data-aos="fade-up"
+            data-aos-delay={index * 100}
+          >
+            <article className="skills-group">
+              <header className="skills-group-header">
+                <span className="skills-group-index">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{group.title}</h3>
+              </header>
+              <p className="skills-group-description">{group.description}</p>
+              <ul className="skills-chips">
+                {group.items.map((item) => (
+                  <li key={item.name}>
+                    {item.icon && <img src={item.icon} alt="" />}
+                    {item.name}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
         ))}
       </div>
 
@@ -43,7 +50,7 @@ export default function Skills() {
           <p>Um resumo do que cada tecnologia já rendeu em projetos.</p>
         </header>
 
-        <div className="skills-carousel" data-reveal>
+        <div className="skills-carousel" data-aos="zoom-in">
           <Swiper
             className="mySwiper"
             spaceBetween={30}

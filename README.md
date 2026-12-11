@@ -36,3 +36,5 @@ src/
 ## Rotas
 
 `/` · `/sobre-mim` · `/skills` · `/projetos` · `/contato` · `/privacidade` · `/termos`
+
+No mobile (até 900px), as páginas principais se unem em uma **página única** em `/`, separada em blocos com scroll-snap e animação de transição entre eles; o menu vira âncoras com highlight da seção visível.

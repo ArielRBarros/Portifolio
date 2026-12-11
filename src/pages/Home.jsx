@@ -21,7 +21,7 @@ export default function Home() {
   return (
     <section className="home">
       <div className="home-hero">
-        <div className="home-intro">
+        <div className="home-intro" data-aos="fade-up">
           <span className="home-eyebrow">&lt;inicio /&gt;</span>
           <h1 className="home-title">
             Desenvolvedor
@@ -57,40 +57,42 @@ export default function Home() {
           </div>
         </div>
 
-        <aside className="home-card" data-reveal>
-          <div className="home-avatar">
-            <div className="home-avatar-img" role="img" aria-label="Avatar do Ariel"></div>
-            <span className="home-status">
-              <span className="home-status-dot" aria-hidden="true" /> disponível
-            </span>
-          </div>
-
-          <div className="home-card-body">
-            <h2>Ariel R. Barros</h2>
-            <p className="home-card-role">Desenvolvedor Front-End</p>
-            <p className="home-card-school">Estudante de Sistemas de Informação · Unirios</p>
-
-            <ul className="home-info">
-              <li>
-                <img src="/assets/icon-mail.svg" alt="" /> arielro197@gmail.com
-              </li>
-              <li>
-                <img src="/assets/icon-map-pin.svg" alt="" /> Brasil
-              </li>
-              <li>
-                <img src="/assets/icon-briefcase.svg" alt="" /> Front-End
-              </li>
-            </ul>
-
-            <div className="home-card-terminal">
-              <span className="home-card-prompt">~$</span> current_stack
-              <span className="home-card-output">react · vite · css</span>
-              <span className="home-card-cursor" aria-hidden="true">
-                ▊
+        <div data-aos="fade-left">
+          <aside className="home-card">
+            <div className="home-avatar">
+              <div className="home-avatar-img" role="img" aria-label="Avatar do Ariel"></div>
+              <span className="home-status">
+                <span className="home-status-dot" aria-hidden="true" /> disponível
               </span>
             </div>
-          </div>
-        </aside>
+
+            <div className="home-card-body">
+              <h2>Ariel R. Barros</h2>
+              <p className="home-card-role">Desenvolvedor Front-End</p>
+              <p className="home-card-school">Estudante de Sistemas de Informação · Unirios</p>
+
+              <ul className="home-info">
+                <li>
+                  <img src="/assets/icon-mail.svg" alt="" /> arielro197@gmail.com
+                </li>
+                <li>
+                  <img src="/assets/icon-map-pin.svg" alt="" /> Brasil
+                </li>
+                <li>
+                  <img src="/assets/icon-briefcase.svg" alt="" /> Front-End
+                </li>
+              </ul>
+
+              <div className="home-card-terminal">
+                <span className="home-card-prompt">~$</span> current_stack
+                <span className="home-card-output">react · vite · css</span>
+                <span className="home-card-cursor" aria-hidden="true">
+                  ▊
+                </span>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
 
       <div className="home-marquee" aria-hidden="true">

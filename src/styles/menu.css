@@ -126,19 +126,31 @@
 
 @media (max-width: 900px) {
     #menu-container {
-        padding: 0 24px;
+        padding: 0 16px;
+    }
+
+    .menu {
+        padding: 12px 0;
     }
 
     .nav-links {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 16px;
+        gap: 10px;
+    }
+
+    .brand {
+        font-size: 16px;
     }
 
     .links {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 16px;
+        gap: 14px;
+    }
+
+    .links a {
+        font-size: 13px;
     }
 
     .social-links {
