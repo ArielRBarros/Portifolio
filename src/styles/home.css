@@ -1,0 +1,397 @@
+/* =========================================================
+   home.css - Página inicial
+   ========================================================= */
+
+.home {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    min-height: 100%;
+    padding: 96px 0 0;
+    overflow: hidden;
+    background-color: var(--bg-2);
+    background-image:
+        radial-gradient(600px circle at 12% 8%, rgba(18, 247, 214, 0.08), transparent 60%),
+        radial-gradient(700px circle at 88% 30%, rgba(152, 250, 236, 0.06), transparent 60%);
+    font-family: "Ubuntu", sans-serif;
+}
+
+.home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+    gap: 64px;
+    align-items: center;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 128px;
+}
+
+/* ---------- Texto ---------- */
+.home-eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--brand-1);
+}
+
+.home-title {
+    margin: 12px 0;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 56px;
+    font-weight: 500;
+    line-height: 1.08;
+    color: var(--white-);
+}
+
+.home-title-accent {
+    background-image: linear-gradient(90deg,
+            var(--brand-1) 0%,
+            var(--brand-2) 25%,
+            var(--brand-1) 50%,
+            var(--brand-2) 75%,
+            var(--brand-1) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: home-shimmer 7s linear infinite;
+}
+
+@keyframes home-shimmer {
+    to {
+        background-position: 200% center;
+    }
+}
+
+.home-cursor {
+    display: inline-block;
+    margin-left: 8px;
+    color: var(--brand-1);
+    animation: home-blink 1s steps(1) infinite;
+}
+
+@keyframes home-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.home-subtitle {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 16px;
+    color: var(--brand-2);
+}
+
+.home-subtitle strong {
+    color: var(--brand-1);
+}
+
+.home-lead {
+    max-width: 560px;
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------- Ações ---------- */
+.home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border: 2px solid var(--brand-1);
+    border-radius: 999px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 14px;
+    color: var(--brand-1);
+    transition:
+        transform 0.3s var(--ease-out-expo),
+        background-color 0.3s ease,
+        box-shadow 0.3s ease,
+        color 0.3s ease;
+}
+
+.home-btn img {
+    width: 16px;
+    height: 16px;
+}
+
+.home-btn:hover {
+    transform: translateY(-2px);
+    background-color: rgba(18, 247, 214, 0.1);
+    box-shadow: 0 10px 24px -12px rgba(18, 247, 214, 0.6);
+}
+
+.home-btn.is-primary {
+    background-color: var(--brand-1);
+    color: var(--bg-2);
+}
+
+.home-btn.is-primary:hover {
+    background-color: var(--brand-2);
+    box-shadow: 0 12px 28px -10px rgba(18, 247, 214, 0.7);
+}
+
+.home-btn.is-primary img {
+    filter: brightness(0);
+}
+
+.home-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+}
+
+.home-stack span {
+    padding: 4px 12px;
+    border-radius: 6px;
+    background-color: var(--brand-1);
+    color: var(--bg-1);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    transition: transform 0.25s var(--ease-spring), background-color 0.25s ease;
+}
+
+.home-stack span:hover {
+    transform: translateY(-3px) scale(1.05);
+    background-color: var(--brand-2);
+}
+
+/* ---------- Card de perfil ---------- */
+.home-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px;
+    border: 1px solid rgba(152, 250, 236, 0.18);
+    border-left: 4px solid var(--brand-1);
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(18, 247, 214, 0.07), rgba(41, 47, 54, 0.55));
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition:
+        transform 0.45s var(--ease-out-expo),
+        border-color 0.45s ease,
+        box-shadow 0.45s ease;
+}
+
+.home-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--brand-1);
+    box-shadow: 0 24px 60px -24px rgba(18, 247, 214, 0.45);
+}
+
+.home-avatar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.home-avatar-img {
+    width: 96px;
+    height: 96px;
+    flex: none;
+    border-radius: 50%;
+    background-image: url(/assets/tux-linux-tux.gif);
+    background-size: cover;
+    background-position: 70%;
+    box-shadow:
+        0 0 0 2px rgba(18, 247, 214, 0.4),
+        0 0 30px rgba(18, 247, 214, 0.25);
+    animation: home-avatar-pulse 3.5s ease-in-out infinite;
+}
+
+@keyframes home-avatar-pulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 0 2px rgba(18, 247, 214, 0.4),
+            0 0 30px rgba(18, 247, 214, 0.25);
+    }
+
+    50% {
+        box-shadow:
+            0 0 0 4px rgba(18, 247, 214, 0.25),
+            0 0 46px rgba(18, 247, 214, 0.45);
+    }
+}
+
+.home-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border: 1px solid rgba(18, 247, 214, 0.35);
+    border-radius: 999px;
+    background-color: rgba(18, 247, 214, 0.08);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--brand-1);
+}
+
+.home-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--brand-1);
+    animation: home-status-pulse 2s ease-out infinite;
+}
+
+@keyframes home-status-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(18, 247, 214, 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(18, 247, 214, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(18, 247, 214, 0);
+    }
+}
+
+.home-card-body h2 {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--brand-2);
+}
+
+.home-card-role {
+    margin-top: 4px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 14px;
+    color: var(--brand-1);
+}
+
+.home-card-school {
+    margin-top: 4px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.home-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    list-style: none;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    color: var(--white-);
+}
+
+.home-info li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.home-info img {
+    width: 14px;
+    height: 14px;
+}
+
+.home-card-terminal {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(152, 250, 236, 0.18);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.home-card-prompt {
+    color: var(--brand-1);
+}
+
+.home-card-output {
+    display: block;
+    margin-top: 2px;
+    color: var(--brand-2);
+}
+
+.home-card-cursor {
+    margin-left: 4px;
+    color: var(--brand-1);
+    animation: home-blink 1s steps(1) infinite;
+}
+
+/* ---------- Faixa de tecnologias ---------- */
+.home-marquee {
+    width: 100%;
+    padding: 20px 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(152, 250, 236, 0.12);
+    border-bottom: 1px solid rgba(152, 250, 236, 0.12);
+    background-color: rgba(41, 47, 54, 0.5);
+}
+
+.home-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: home-marquee 32s linear infinite;
+}
+
+.home-marquee:hover .home-marquee-track {
+    animation-play-state: paused;
+}
+
+.home-marquee-track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 24px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 16px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    color: var(--brand-2);
+}
+
+.home-marquee-track i {
+    font-style: normal;
+    color: var(--brand-1);
+    opacity: 0.6;
+}
+
+@keyframes home-marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1000px) {
+    .home {
+        gap: 56px;
+        padding-top: 64px;
+    }
+
+    .home-hero {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding: 0 24px;
+    }
+
+    .home-title {
+        font-size: 40px;
+    }
+}

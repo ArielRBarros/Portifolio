@@ -1,0 +1,263 @@
+/* =========================================================
+   skills.css - Página Skills
+   ========================================================= */
+
+.skills-page {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    min-height: 100%;
+    padding: 96px 128px 128px;
+    background-color: var(--bg-2);
+    background-image:
+        radial-gradient(600px circle at 12% 8%, rgba(18, 247, 214, 0.08), transparent 60%),
+        radial-gradient(700px circle at 88% 55%, rgba(152, 250, 236, 0.06), transparent 60%);
+    font-family: "Ubuntu", sans-serif;
+}
+
+/* ---------- Cabeçalho ---------- */
+.skills-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+}
+
+.skills-eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--brand-1);
+}
+
+.skills-header h1 {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 50px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--brand-2);
+}
+
+.skills-header p {
+    max-width: 560px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--brand-1);
+    opacity: 0.75;
+}
+
+/* ---------- Board de grupos ---------- */
+.skills-board {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.skills-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background: linear-gradient(160deg, rgba(18, 247, 214, 0.07), rgba(41, 47, 54, 0.6));
+    border: 1px solid rgba(152, 250, 236, 0.18);
+    border-left: 4px solid var(--brand-1);
+    border-radius: 12px;
+    color: var(--white-);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition:
+        transform 0.4s var(--ease-out-expo),
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.skills-group:hover {
+    transform: translateY(-6px);
+    border-color: var(--brand-1);
+    box-shadow: 0 24px 60px -24px rgba(18, 247, 214, 0.45);
+}
+
+.skills-group-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.skills-group-index {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    color: var(--brand-1);
+    opacity: 0.7;
+}
+
+.skills-group h3 {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--brand-2);
+}
+
+.skills-group-description {
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.skills-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    list-style: none;
+}
+
+.skills-chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid rgba(18, 247, 214, 0.3);
+    border-radius: 999px;
+    background-color: rgba(18, 247, 214, 0.1);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    color: var(--brand-2);
+    transition:
+        transform 0.25s var(--ease-spring),
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.skills-chips li:hover {
+    transform: translateY(-2px);
+    background-color: rgba(18, 247, 214, 0.2);
+    border-color: var(--brand-1);
+}
+
+.skills-chips img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+/* ---------- Carrossel ---------- */
+.skills-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.skills-detail-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.skills-detail-header h2 {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--brand-2);
+}
+
+.skills-detail-header p {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 14px;
+    color: var(--brand-1);
+    opacity: 0.7;
+}
+
+.skills-carousel {
+    padding: 32px 32px 16px;
+    border: 1px solid rgba(152, 250, 236, 0.18);
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(18, 247, 214, 0.06), rgba(41, 47, 54, 0.45));
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skills-carousel:hover {
+    border-color: rgba(18, 247, 214, 0.45);
+    box-shadow: 0 24px 60px -30px rgba(18, 247, 214, 0.4);
+}
+
+.skills-carousel .swiper {
+    padding-bottom: 48px;
+}
+
+.skills-carousel .swiper-slide {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    height: auto;
+    padding: 24px;
+    border: 1px solid rgba(152, 250, 236, 0.12);
+    border-radius: 12px;
+    background-color: rgba(11, 14, 17, 0.5);
+    text-align: left;
+    color: var(--brand-1);
+}
+
+.skills-carousel .swiper-slide img {
+    width: 72px;
+    height: 72px;
+    flex: none;
+    padding: 10px;
+    border-radius: 12px;
+    background-color: var(--white-);
+    object-fit: contain;
+}
+
+.skills-slide-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.skills-slide-text strong {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--brand-1);
+}
+
+.skills-slide-text p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1000px) {
+    .skills-page {
+        padding: 64px 24px;
+    }
+
+    .skills-header h1 {
+        font-size: 38px;
+    }
+
+    .skills-carousel {
+        padding: 24px 16px 8px;
+    }
+
+    .skills-carousel .swiper-slide {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}

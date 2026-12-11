@@ -1,0 +1,368 @@
+/* =========================================================
+   animations.css
+   Camada de polimento visual + animações de entrada e
+   transição entre páginas. Nenhuma regra altera o layout:
+   só cor, sombra, opacidade e transform.
+   ========================================================= */
+
+:root {
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --glow-brand: 0 0 24px rgba(18, 247, 214, 0.35);
+    color-scheme: dark;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-2);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background-color: var(--brand-1);
+    color: var(--bg-2);
+}
+
+/* ---------- Scrollbar ---------- */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--brand-1) var(--bg-2);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--bg-2);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--brand-1), var(--css--));
+    border-radius: 999px;
+    border: 2px solid var(--bg-2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--brand-2), var(--brand-1));
+}
+
+/* ---------- Acessibilidade: foco visível ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--brand-1);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* =========================================================
+   ENTRADA DE PÁGINA
+   ========================================================= */
+@keyframes enter-down {
+    from {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+}
+
+@keyframes enter-up {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+}
+
+#menu-container {
+    animation: enter-down 0.6s var(--ease-out-expo) backwards;
+}
+
+#main-content,
+.content-privacidade {
+    animation: enter-up 0.65s 0.06s var(--ease-out-expo) backwards;
+}
+
+.footer {
+    animation: enter-up 0.65s 0.14s var(--ease-out-expo) backwards;
+}
+
+/* =========================================================
+   TRANSIÇÃO ENTRE PÁGINAS (overlay criado via JS)
+   ========================================================= */
+.page-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(18, 247, 214, 0.16), transparent 55%),
+        radial-gradient(ellipse at 50% 50%, #10201e 0%, #0b0e11 72%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.page-transition.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+    transition: opacity 0.3s ease;
+}
+
+.page-transition::after {
+    content: "</>";
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--brand-1);
+    text-shadow: 0 0 24px rgba(18, 247, 214, 0.55);
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.25s ease, transform 0.35s var(--ease-spring);
+}
+
+.page-transition.is-active::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ---------- Barra de progresso de leitura ---------- */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 9998;
+    background: linear-gradient(90deg, var(--brand-1), var(--brand-2), var(--css--));
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+}
+
+/* =========================================================
+   REVEAL AO ROLAR (aplicado via JS só abaixo da dobra)
+   ========================================================= */
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+        opacity 0.7s var(--ease-out-expo),
+        transform 0.7s var(--ease-out-expo);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* =========================================================
+   MENU
+   ========================================================= */
+#menu-container {
+    background-image: linear-gradient(180deg, rgba(18, 247, 214, 0.05), transparent);
+}
+
+.social-links img {
+    transition: transform 0.3s var(--ease-spring);
+}
+
+.social-links a:hover img {
+    transform: scale(1.15) rotate(-6deg);
+}
+
+/* =========================================================
+   FUNDO DE CONTEÚDO (compartilhado por páginas com .content)
+   ========================================================= */
+.content {
+    background-image:
+        radial-gradient(600px circle at 12% 8%, rgba(18, 247, 214, 0.08), transparent 60%),
+        radial-gradient(700px circle at 88% 45%, rgba(152, 250, 236, 0.06), transparent 60%);
+}
+
+/* =========================================================
+   SKILLS
+   ========================================================= */
+.swiper-slide img {
+    transition: transform 0.4s var(--ease-spring);
+}
+
+.swiper-slide img:hover {
+    transform: scale(1.08);
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+    color: var(--brand-1) !important;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 10px rgba(18, 247, 214, 0.7));
+}
+
+.swiper-pagination-bullet {
+    background-color: var(--brand-2);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.swiper-pagination-bullet-active {
+    background-color: var(--brand-1);
+    transform: scale(1.3);
+}
+
+/* =========================================================
+   CONTATO
+   ========================================================= */
+input {
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        color 0.3s ease;
+}
+
+input::placeholder {
+    color: rgba(152, 250, 236, 0.4);
+    transition: color 0.3s ease;
+}
+
+input:focus {
+    border-bottom-color: var(--brand-2);
+    box-shadow: 0 14px 26px -20px rgba(18, 247, 214, 0.9);
+}
+
+input:focus::placeholder {
+    color: rgba(152, 250, 236, 0.25);
+}
+
+label {
+    transition: color 0.3s ease;
+}
+
+.name:focus-within label,
+.message:focus-within label {
+    color: var(--brand-2);
+}
+
+.form-content button {
+    background-image: linear-gradient(120deg, var(--brand-1), var(--brand-2));
+    color: var(--bg-2);
+    transition:
+        transform 0.3s var(--ease-out-expo),
+        box-shadow 0.3s ease,
+        filter 0.3s ease;
+}
+
+.form-content button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px -10px rgba(18, 247, 214, 0.55);
+    filter: brightness(1.06);
+}
+
+.form-content button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.form-content button img {
+    transition: transform 0.3s var(--ease-out-expo);
+}
+
+.form-content button:hover img {
+    transform: translateX(4px);
+}
+
+/* =========================================================
+   POLÍTICAS / TERMOS
+   ========================================================= */
+.topics a {
+    transition:
+        color 0.3s ease,
+        transform 0.3s var(--ease-out-expo),
+        border-color 0.3s ease;
+}
+
+.topics a:hover {
+    color: var(--brand-2);
+    transform: translateX(4px);
+    border-bottom-color: var(--brand-1);
+}
+
+.politicas h2 {
+    background: linear-gradient(90deg, var(--brand-2), var(--brand-1));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.politicas section {
+    scroll-margin-top: 96px;
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.footer {
+    position: relative;
+}
+
+.footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(18, 247, 214, 0.55), transparent);
+}
+
+.social-footer a {
+    transition:
+        background 0.3s ease-in-out,
+        border-color 0.3s ease,
+        transform 0.3s var(--ease-spring),
+        box-shadow 0.3s ease;
+}
+
+.social-footer a:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px -6px rgba(18, 247, 214, 0.5);
+}
+
+.terms a {
+    transition: color 0.3s ease;
+}
+
+/* =========================================================
+   MOVIMENTO REDUZIDO
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

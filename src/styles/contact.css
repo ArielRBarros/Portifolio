@@ -1,0 +1,290 @@
+/* =========================================================
+   contact.css - Página de Contato
+   ========================================================= */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+    gap: 48px;
+    align-items: start;
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* ---------- Formulário ---------- */
+.form-content .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px;
+    border: 1px solid rgba(152, 250, 236, 0.18);
+    border-left: 4px solid var(--brand-1);
+    border-radius: 12px;
+    background: linear-gradient(160deg, rgba(18, 247, 214, 0.06), rgba(41, 47, 54, 0.5));
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+/* ---------- Seletor de canal ---------- */
+.form-content .contact-channels {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.form-content .contact-channels button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    padding: 8px 16px;
+    border: 1px solid rgba(18, 247, 214, 0.3);
+    border-radius: 999px;
+    background-color: transparent;
+    background-image: none;
+    color: var(--brand-2);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    font-weight: 400;
+    text-transform: none;
+    cursor: pointer;
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.form-content .contact-channels button:hover {
+    background-color: rgba(18, 247, 214, 0.1);
+    border-color: var(--brand-1);
+}
+
+.form-content .contact-channels button[aria-pressed="true"] {
+    background-color: var(--brand-1);
+    border-color: var(--brand-1);
+    color: var(--bg-2);
+}
+
+.form-content .contact-channels button img {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+}
+
+/* ---------- Campos ---------- */
+.form-content #form input,
+.form-content #form textarea {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.form-content #form textarea {
+    min-height: 110px;
+    padding: 8px;
+    border: none;
+    border-bottom: 1px solid var(--brand-1);
+    outline: none;
+    background-color: transparent;
+    color: var(--brand-1);
+    font-family: "Ubuntu", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    resize: vertical;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-content #form textarea:focus {
+    border-bottom-color: var(--brand-2);
+    box-shadow: 0 14px 26px -20px rgba(18, 247, 214, 0.9);
+}
+
+.form-content #form textarea::placeholder {
+    color: rgba(152, 250, 236, 0.4);
+}
+
+.char-counter {
+    display: block;
+    margin-top: 6px;
+    text-align: right;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: rgba(152, 250, 236, 0.5);
+}
+
+.form-content .contact-submit {
+    align-self: flex-start;
+    margin-top: 4px;
+}
+
+.form-content input[aria-invalid="true"] {
+    border-bottom-color: var(--html--);
+    box-shadow: 0 10px 24px -18px rgba(229, 79, 38, 0.8);
+}
+
+/* ---------- Coluna lateral ---------- */
+.contact-side {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid rgba(152, 250, 236, 0.18);
+    border-radius: 12px;
+    background-color: rgba(41, 47, 54, 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 14px;
+    color: var(--brand-2);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+    border-color: rgba(18, 247, 214, 0.45);
+    box-shadow: 0 20px 50px -30px rgba(18, 247, 214, 0.4);
+}
+
+.contact-card h3 {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--brand-1);
+}
+
+.contact-status-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+}
+
+.contact-status-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.contact-status-card strong {
+    font-weight: 500;
+    color: var(--brand-2);
+}
+
+.contact-status-card span {
+    font-size: 12px;
+    color: var(--brand-1);
+    opacity: 0.75;
+}
+
+.contact-status-dot {
+    width: 10px;
+    height: 10px;
+    flex: none;
+    border-radius: 50%;
+    background-color: var(--brand-1);
+    box-shadow: 0 0 0 0 rgba(18, 247, 214, 0.6);
+    animation: contact-pulse 2s ease-out infinite;
+}
+
+@keyframes contact-pulse {
+    70% {
+        box-shadow: 0 0 0 9px rgba(18, 247, 214, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(18, 247, 214, 0);
+    }
+}
+
+/* Botão de copiar e-mail (sobrescreve o estilo global de botões) */
+.form-content .contact-copy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px dashed rgba(18, 247, 214, 0.4);
+    border-radius: 8px;
+    background-color: rgba(18, 247, 214, 0.06);
+    background-image: none;
+    color: var(--brand-1);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    font-weight: 400;
+    text-transform: none;
+    cursor: pointer;
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.form-content .contact-copy:hover {
+    background-color: rgba(18, 247, 214, 0.12);
+    border-color: var(--brand-1);
+}
+
+.form-content .contact-copy span {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--brand-2);
+    opacity: 0.8;
+}
+
+.contact-social {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+}
+
+.contact-social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--brand-1);
+    transition: color 0.3s ease, transform 0.3s var(--ease-out-expo);
+}
+
+.contact-social a:hover {
+    color: var(--brand-2);
+    transform: translateX(4px);
+}
+
+.contact-social img {
+    width: 16px;
+    height: 16px;
+}
+
+.contact-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.contact-location img {
+    width: 14px;
+    height: 14px;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+    .form-content {
+        padding: 64px 24px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .form-content .contact-form {
+        padding: 24px;
+    }
+}
