@@ -2,7 +2,7 @@
 
 Site pessoal de Ariel R. Barros, desenvolvedor Front-End, construído com React + Vite.
 
-Deploy: https://apresentacao-web.vercel.app
+Deploy: ariel-dev-web.vercel.app
 
 ## Stack
 
