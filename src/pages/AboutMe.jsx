@@ -3,6 +3,7 @@ import { aboutTabs, hobbies } from "../data/about.js";
 import useTypewriter from "../hooks/useTypewriter.js";
 import TypewriterText from "../components/TypewriterText.jsx";
 import TerminalBoot from "../components/TerminalBoot.jsx";
+import { useMotionPreference } from "../context/MotionContext.jsx";
 import "../styles/about.css";
 
 function TerminalBody({ lines }) {
@@ -49,10 +50,12 @@ function TerminalBody({ lines }) {
 }
 
 function AboutPhoto() {
+  const { reduced } = useMotionPreference();
   const photoRef = useRef(null);
 
   function handleMove(event) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (reduced) return;
+
     const element = photoRef.current;
     if (!element) return;
     const rect = element.getBoundingClientRect();

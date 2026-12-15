@@ -4,9 +4,10 @@ import AOS from "aos";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import ScrollProgress from "./ScrollProgress.jsx";
+import MotionToggle from "./MotionToggle.jsx";
 import useIsMobile from "../hooks/useIsMobile.js";
-import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion.js";
 import useSpotlight from "../hooks/useSpotlight.js";
+import { useMotionPreference } from "../context/MotionContext.jsx";
 
 // Duração da saída da página antiga antes de trocar o conteúdo.
 const EXIT_MS = 180;
@@ -15,7 +16,7 @@ export default function Layout() {
   const location = useLocation();
   const outlet = useOutlet();
   const isMobile = useIsMobile();
-  const reducedMotion = usePrefersReducedMotion();
+  const { reduced } = useMotionPreference();
 
   // Brilho que segue o ponteiro nos cards (desktop, com mouse).
   useSpotlight();
@@ -31,8 +32,8 @@ export default function Layout() {
   const outletRef = useRef(outlet);
   outletRef.current = outlet;
 
-  // No mobile e com movimento reduzido a troca é imediata.
-  const animate = !isMobile && !reducedMotion;
+  // No mobile (ou com animações reduzidas) a troca é imediata.
+  const animate = !isMobile && !reduced;
 
   useEffect(() => {
     if (location.pathname !== displayed.pathname) {
@@ -110,6 +111,7 @@ export default function Layout() {
       </main>
       <Footer />
       <ScrollProgress />
+      <MotionToggle />
     </>
   );
 }

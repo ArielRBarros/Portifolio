@@ -1,5 +1,5 @@
 import { Fragment, cloneElement, isValidElement, useEffect, useRef, useState } from "react";
-import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion.js";
+import { useMotionPreference } from "../context/MotionContext.jsx";
 import "../styles/terminal.css";
 
 // Ritmo do "boot": quanto menor o bloco, mais espaçado; blocos grandes
@@ -98,7 +98,7 @@ function transform(node, state) {
  * O wrapper usa display: contents, então não interfere no layout.
  */
 export default function TerminalBoot({ children }) {
-  const reducedMotion = usePrefersReducedMotion();
+  const { reduced } = useMotionPreference();
   const ref = useRef(null);
   const [active, setActive] = useState(false);
 
@@ -107,7 +107,7 @@ export default function TerminalBoot({ children }) {
 
   // Começa quando o bloco aparece na tela (uma vez só).
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reduced) return;
 
     const node = ref.current;
     if (!node) return;
@@ -130,9 +130,9 @@ export default function TerminalBoot({ children }) {
 
     observer.observe(target);
     return () => observer.disconnect();
-  }, [reducedMotion]);
+  }, [reduced]);
 
-  if (reducedMotion || words === 0) {
+  if (reduced || words === 0) {
     return (
       <div ref={ref} className="terminal-boot" style={{ display: "contents" }}>
         {children}

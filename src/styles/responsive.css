@@ -168,20 +168,10 @@
     }
 }
 
-/* ---------- AOS + movimento reduzido ----------
-   Quem prefere menos movimento mantém todo o conteúdo
-   visível, sem animações do AOS. */
-@media (prefers-reduced-motion: reduce) {
-    [data-aos] {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-    }
+/* Preferência manual: conteúdo sempre visível, sem AOS. */
+.reduce-motion [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
 }
 
-/* Quem prefere menos movimento mantém o snap, mas sem rolagem suave. */
-@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-}

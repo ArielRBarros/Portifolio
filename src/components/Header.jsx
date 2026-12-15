@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import useIsMobile from "../hooks/useIsMobile.js";
+import { useMotionPreference } from "../context/MotionContext.jsx";
 
 const navClass = ({ isActive }) => (isActive ? "is-active" : undefined);
 
@@ -24,6 +25,7 @@ const socials = [
 
 export default function Header() {
   const isMobile = useIsMobile();
+  const { reduced } = useMotionPreference();
   const location = useLocation();
   const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState("inicio");
@@ -59,12 +61,10 @@ export default function Header() {
 
   // Desktop: o menu recolhe ao descer e volta ao subir.
   useEffect(() => {
-    if (isMobile) {
+    if (isMobile || reduced) {
       setHidden(false);
       return;
     }
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let lastY = window.scrollY;
     let ticking = false;
@@ -84,7 +84,7 @@ export default function Header() {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [isMobile]);
+  }, [isMobile, reduced]);
 
   // Cada navegação começa com o menu visível.
   useEffect(() => {

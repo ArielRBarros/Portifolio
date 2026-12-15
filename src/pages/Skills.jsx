@@ -1,9 +1,9 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import { Autoplay, Pagination } from "swiper/modules";
 import { skillGroups, stackSlides } from "../data/skills.js";
 import TypewriterText from "../components/TypewriterText.jsx";
 import TerminalBoot from "../components/TerminalBoot.jsx";
-import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion.js";
+import { useMotionPreference } from "../context/MotionContext.jsx";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -11,7 +11,7 @@ import "swiper/css/pagination";
 import "../styles/skills.css";
 
 export default function Skills({ titleAs: Title = "h1" }) {
-  const reducedMotion = usePrefersReducedMotion();
+  const { reduced } = useMotionPreference();
 
   return (
     <TerminalBoot>
@@ -77,10 +77,9 @@ export default function Skills({ titleAs: Title = "h1" }) {
             spaceBetween={30}
             centeredSlides
             loop
-            autoplay={reducedMotion ? false : { delay: 3000, disableOnInteraction: false }}
+            autoplay={reduced ? false : { delay: 3000, disableOnInteraction: false }}
             pagination={{ clickable: true }}
-            navigation
-            modules={[Autoplay, Pagination, Navigation]}
+            modules={[Autoplay, Pagination]}
           >
             {stackSlides.map((slide) => (
               <SwiperSlide key={slide.name}>

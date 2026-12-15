@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useMotionPreference } from "../context/MotionContext.jsx";
 
 // Só faz sentido com mouse: no toque não existe hover contínuo.
 const POINTER_QUERY = "(hover: hover) and (pointer: fine)";
@@ -9,9 +10,11 @@ const POINTER_QUERY = "(hover: hover) and (pointer: fine)";
  * com throttle por requestAnimationFrame para não travar o scroll.
  */
 export default function useSpotlight() {
+  const { reduced } = useMotionPreference();
+
   useEffect(() => {
+    if (reduced) return;
     if (!window.matchMedia(POINTER_QUERY).matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
     let pending = null;
@@ -42,5 +45,5 @@ export default function useSpotlight() {
       document.removeEventListener("pointermove", onPointerMove);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [reduced]);
 }

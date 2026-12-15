@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
+import { useMotionPreference } from "../context/MotionContext.jsx";
 
 /**
- * Efeito de máquina de escrever. Respeita prefers-reduced-motion
- * e pode ser completado imediatamente com instant: true.
+ * Efeito de máquina de escrever. Pode ser completado
+ * imediatamente com instant: true.
  */
 export default function useTypewriter(text, { speed = 12, instant = false } = {}) {
+  const { reduced } = useMotionPreference();
   const [output, setOutput] = useState("");
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced || instant) {
       setOutput(text);
       return;
@@ -23,7 +24,7 @@ export default function useTypewriter(text, { speed = 12, instant = false } = {}
     }, speed);
 
     return () => window.clearInterval(id);
-  }, [text, speed, instant]);
+  }, [text, speed, instant, reduced]);
 
   return output;
 }

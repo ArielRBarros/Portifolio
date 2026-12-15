@@ -18,12 +18,11 @@
     text-shadow: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .terminal-word {
-        opacity: 1;
-        text-shadow: none;
-        transition: none;
-    }
+
+.reduce-motion .terminal-word {
+    opacity: 1;
+    text-shadow: none;
+    transition: none;
 }
 
 @media print {

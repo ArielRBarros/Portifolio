@@ -45,8 +45,7 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .typewriter-cursor {
-        animation: none;
-    }
+.reduce-motion .typewriter-cursor {
+    animation: none;
 }
+

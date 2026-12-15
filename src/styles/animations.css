@@ -174,18 +174,6 @@ input:focus-visible {
     transform: scale(1.08);
 }
 
-.swiper-button-next,
-.swiper-button-prev {
-    color: var(--brand-1) !important;
-    transition: transform 0.25s ease, filter 0.25s ease;
-}
-
-.swiper-button-next:hover,
-.swiper-button-prev:hover {
-    transform: scale(1.15);
-    filter: drop-shadow(0 0 10px rgba(18, 247, 214, 0.7));
-}
-
 .swiper-pagination-bullet {
     background-color: var(--brand-2);
     transition: transform 0.25s ease, background-color 0.25s ease;
@@ -347,20 +335,21 @@ label {
 }
 
 /* =========================================================
-   MOVIMENTO REDUZIDO
+   PREFERÊNCIA MANUAL: REDUZIR ANIMAÇÕES
+   Alternada pelo botão fixo (MotionToggle) e persistida no
+   localStorage. A preferência do sistema não é consultada.
    ========================================================= */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-delay: 0ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        transition-delay: 0ms !important;
-    }
+html.reduce-motion {
+    scroll-behavior: auto;
 }
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+}
+
