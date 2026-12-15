@@ -51,7 +51,7 @@
         padding: 64px 24px;
     }
 
-    .projects-header h2 {
+    .projects-header :is(h1, h2) {
         font-size: 36px;
     }
 
@@ -92,11 +92,11 @@
         font-size: 28px;
     }
 
-    .skills-header h1 {
+    .skills-header :is(h1, h2) {
         font-size: 30px;
     }
 
-    .projects-header h2 {
+    .projects-header :is(h1, h2) {
         font-size: 30px;
     }
 

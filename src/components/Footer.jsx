@@ -62,7 +62,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <p>© 2025 Ariel R. Barros. Todos os direitos reservados.</p>
+        <p>© {new Date().getFullYear()} Ariel R. Barros. Todos os direitos reservados.</p>
         <p className="footer-built">
           feito com <span>React</span> + <span>Vite</span>
           <span className="footer-cursor" aria-hidden="true">

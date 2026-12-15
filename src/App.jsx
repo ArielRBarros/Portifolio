@@ -57,7 +57,7 @@ export default function App() {
         />
         <Route path="/privacidade" element={<Privacy />} />
         <Route path="/termos" element={<Terms />} />
-        <Route path="*" element={isMobile ? <MobileHome /> : <Home />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
   );

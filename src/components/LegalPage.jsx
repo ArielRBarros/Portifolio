@@ -1,8 +1,12 @@
+import TypewriterText from "./TypewriterText.jsx";
+
 export default function LegalPage({ title, sections }) {
   return (
     <section className="content-privacidade">
       <div className="topics">
-        <h1>{title}</h1>
+        <h1>
+          <TypewriterText text={title} speed={30} />
+        </h1>
         {sections.map((section) => (
           <a key={section.id} href={`#${section.id}`}>
             {section.heading}

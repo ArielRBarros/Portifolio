@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
+import TypewriterText from "../components/TypewriterText.jsx";
+import TerminalBoot from "../components/TerminalBoot.jsx";
 import "../styles/contact.css";
 
-const WHATSAPP_NUMBER = "5582982174779";
+const WHATSAPP_NUMBER = "5582921412653";
 const EMAIL = "arielro197@gmail.com";
 const MESSAGE_LIMIT = 500;
 
-export default function Contact() {
+export default function Contact({ titleAs: Title = "h1" }) {
   const [channel, setChannel] = useState("whatsapp");
   const [user, setUser] = useState("");
   const [message, setMessage] = useState("");
@@ -69,14 +71,28 @@ export default function Contact() {
   }
 
   return (
+    <TerminalBoot>
     <section className="form-content">
       <div className="form-title" data-aos="fade-up">
-        <h2>Contato</h2>
-        <p>Atualmente estou disponível para trabalhos freelance.</p>
+        <Title>
+          <TypewriterText text="Contato" speed={40} />
+        </Title>
+        <TypewriterText
+          as="p"
+          speed={14}
+          text="Atualmente estou disponível para trabalhos freelance."
+        />
       </div>
 
       <div className="contact-grid">
-        <form id="form" className="contact-form" onSubmit={handleSubmit} noValidate data-aos="fade-right">
+        <form
+          id="form"
+          className="contact-form"
+          onSubmit={handleSubmit}
+          noValidate
+          data-aos="fade-right"
+          data-spotlight
+        >
           <div className="contact-channels" role="group" aria-label="Canal de envio">
             <button
               type="button"
@@ -104,7 +120,11 @@ export default function Contact() {
               placeholder="Ex:. José"
               value={user}
               aria-invalid={Boolean(error) && !user.trim()}
-              onChange={(event) => setUser(event.target.value)}
+              aria-describedby="form-error"
+              onChange={(event) => {
+                setUser(event.target.value);
+                setError("");
+              }}
             />
           </div>
 
@@ -118,23 +138,27 @@ export default function Contact() {
               value={message}
               onChange={(event) => setMessage(event.target.value)}
             />
-            <span className="char-counter">
+            <span className="char-counter" data-terminal-skip>
               {message.length}/{MESSAGE_LIMIT}
             </span>
           </div>
 
-          <p id="form-error" role="alert">
+          <p id="form-error" role="alert" data-terminal-skip>
             {error}
           </p>
 
-          <button type="submit" className="contact-submit">
+          <button type="submit" className="contact-submit" data-terminal-skip>
             {channel === "whatsapp" ? "Enviar pelo WhatsApp" : "Enviar por e-mail"}
             <img src="/assets/Shape.svg" alt="" />
           </button>
         </form>
 
-        <aside className="contact-side" data-aos="fade-left">
-          <div className="contact-card contact-status-card">
+        <aside className="contact-side">
+          <div
+            className="contact-card contact-status-card"
+            data-aos="fade-left"
+            data-spotlight
+          >
             <span className="contact-status-dot" aria-hidden="true" />
             <div>
               <strong>Disponível para freelance</strong>
@@ -142,15 +166,20 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="contact-card">
+          <div className="contact-card" data-aos="fade-left" data-aos-delay="100" data-spotlight>
             <h3>E-mail</h3>
-            <button type="button" className="contact-copy" onClick={copyEmail}>
+            <button
+              type="button"
+              className="contact-copy"
+              onClick={copyEmail}
+              data-terminal-skip
+            >
               {EMAIL}
               <span aria-live="polite">{copied ? "copiado!" : "copiar"}</span>
             </button>
           </div>
 
-          <div className="contact-card">
+          <div className="contact-card" data-aos="fade-left" data-aos-delay="200" data-spotlight>
             <h3>Redes</h3>
             <ul className="contact-social">
               <li>
@@ -171,7 +200,7 @@ export default function Contact() {
             </ul>
           </div>
 
-          <div className="contact-card">
+          <div className="contact-card" data-aos="fade-left" data-aos-delay="300" data-spotlight>
             <h3>Onde estou</h3>
             <p className="contact-location">
               <img src="/assets/icon-map-pin.svg" alt="" /> Brasil · trabalho remoto
@@ -180,5 +209,6 @@ export default function Contact() {
         </aside>
       </div>
     </section>
+    </TerminalBoot>
   );
 }

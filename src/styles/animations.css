@@ -1,8 +1,8 @@
 /* =========================================================
    animations.css
-   Camada de polimento visual + animações de entrada e
-   transição entre páginas. Nenhuma regra altera o layout:
-   só cor, sombra, opacidade e transform.
+   Camada de polimento visual + animações de entrada.
+   Nenhuma regra altera o layout: só cor, sombra, opacidade
+   e transform.
    ========================================================= */
 
 :root {
@@ -79,60 +79,50 @@ input:focus-visible {
     }
 }
 
+/* Transição entre rotas no desktop: a página antiga sai rápido
+   e a nova entra com um leve deslocamento para cima. */
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.995);
+    }
+}
+
+@keyframes page-leave {
+    to {
+        opacity: 0;
+        transform: translateY(-14px) scale(0.995);
+    }
+}
+
 #menu-container {
     animation: enter-down 0.6s var(--ease-out-expo) backwards;
 }
 
+/* Mobile: entrada simples de todo o conteúdo. */
 #main-content,
 .content-privacidade {
     animation: enter-up 0.65s 0.06s var(--ease-out-expo) backwards;
 }
 
+@media (min-width: 901px) {
+    #main-content {
+        animation: page-enter 0.45s var(--ease-out-expo) both;
+    }
+
+    #main-content.is-leaving {
+        animation: page-leave 0.18s ease-in forwards;
+        pointer-events: none;
+    }
+
+    /* Nas páginas legais a entrada já é feita pelo <main>. */
+    .content-privacidade {
+        animation: none;
+    }
+}
+
 .footer {
     animation: enter-up 0.65s 0.14s var(--ease-out-expo) backwards;
-}
-
-/* =========================================================
-   TRANSIÇÃO ENTRE PÁGINAS (overlay criado via JS)
-   ========================================================= */
-.page-transition {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: grid;
-    place-items: center;
-    background:
-        radial-gradient(ellipse at 50% 45%, rgba(18, 247, 214, 0.16), transparent 55%),
-        radial-gradient(ellipse at 50% 50%, #10201e 0%, #0b0e11 72%);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.35s ease, visibility 0s linear 0.35s;
-}
-
-.page-transition.is-active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: all;
-    transition: opacity 0.3s ease;
-}
-
-.page-transition::after {
-    content: "</>";
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 28px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    color: var(--brand-1);
-    text-shadow: 0 0 24px rgba(18, 247, 214, 0.55);
-    opacity: 0;
-    transform: scale(0.85);
-    transition: opacity 0.25s ease, transform 0.35s var(--ease-spring);
-}
-
-.page-transition.is-active::after {
-    opacity: 1;
-    transform: scale(1);
 }
 
 /* ---------- Barra de progresso de leitura ---------- */
@@ -328,6 +318,35 @@ label {
 }
 
 /* =========================================================
+   DESKTOP: BRILHO QUE SEGUE O PONTEIRO
+   O hook useSpotlight atualiza --spot-x / --spot-y em px.
+   ========================================================= */
+@media (min-width: 901px) and (hover: hover) {
+    [data-spotlight] {
+        position: relative;
+        isolation: isolate;
+    }
+
+    [data-spotlight]::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+                rgba(18, 247, 214, 0.16),
+                transparent 70%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+    }
+
+    [data-spotlight]:hover::after {
+        opacity: 1;
+    }
+}
+
+/* =========================================================
    MOVIMENTO REDUZIDO
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
@@ -343,10 +362,5 @@ label {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         transition-delay: 0ms !important;
-    }
-
-    .reveal {
-        opacity: 1;
-        transform: none;
     }
 }

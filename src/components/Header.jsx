@@ -27,6 +27,7 @@ export default function Header() {
   const location = useLocation();
   const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState("inicio");
+  const [hidden, setHidden] = useState(false);
 
   const onMobileHome = isMobile && location.pathname === "/";
 
@@ -56,6 +57,40 @@ export default function Header() {
     if (isMobile && location.hash) setActiveSection(location.hash.slice(1));
   }, [isMobile, location.hash]);
 
+  // Desktop: o menu recolhe ao descer e volta ao subir.
+  useEffect(() => {
+    if (isMobile) {
+      setHidden(false);
+      return;
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+
+      window.requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y > lastY && y > 160) setHidden(true);
+        else if (y < lastY - 4) setHidden(false);
+        lastY = y;
+        ticking = false;
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isMobile]);
+
+  // Cada navegação começa com o menu visível.
+  useEffect(() => {
+    setHidden(false);
+  }, [location.pathname]);
+
   function handleSectionClick(event, id) {
     if (location.pathname !== "/") return; // deixa o Link navegar até a página única
 
@@ -66,7 +101,7 @@ export default function Header() {
   }
 
   return (
-    <header id="menu-container">
+    <header id="menu-container" className={hidden ? "is-hidden" : undefined}>
       <div className="menu">
         <nav className="nav-links" aria-label="Navegação principal">
           <Link to="/" className="brand" aria-label="Ariel R. Barros - página inicial">

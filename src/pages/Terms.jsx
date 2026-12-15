@@ -6,11 +6,10 @@ const sections = [
     heading: "1. Introdução",
     body: (
       <p>
-        Coletamos informações fornecidas por você ao utilizar nossos serviços, como nome, e-mail e dados
-        de navegação. Não vendemos seus dados para ninguém (nem para aquele seu amigo curioso). Lorem
-        ipsum dolor sit amet, consectetur adipisicing elit. Est nulla dolor temporibus esse eos praesentium
-        hic. Ipsam, odio! Iure tempora asperiores aliquid ducimus, iusto consequatur recusandae odio veniam
-        quis eum.
+        Bem-vindo ao portfólio de Ariel R. Barros. Este site reúne projetos, habilidades e formas de
+        contato, e tem como objetivo apresentar meu trabalho como desenvolvedor Front-End. Estes
+        Termos descrevem as condições para usar o site e o conteúdo publicado aqui. Ao navegar, você
+        concorda com eles; se não concordar, basta não utilizar o site.
       </p>
     ),
   },
@@ -19,8 +18,11 @@ const sections = [
     heading: "2. Definições",
     body: (
       <p>
-        Utilizamos suas informações para melhorar sua experiência, personalizar conteúdo e,
-        ocasionalmente, enviar aquele e-mail que você provavelmente vai ignorar.
+        Para facilitar a leitura: <strong>site</strong> é este portfólio, incluindo páginas, textos,
+        imagens e demais arquivos; <strong>conteúdo</strong> é tudo o que aparece aqui, como textos,
+        trechos de código e peças visuais; <strong>você</strong> é quem visita o site; e{" "}
+        <strong>autor</strong> é Ariel R. Barros, responsável pelo conteúdo e pelo código do
+        portfólio.
       </p>
     ),
   },
@@ -29,42 +31,45 @@ const sections = [
     heading: "3. Aceitação dos Termos",
     body: (
       <p>
-        Não compartilhamos suas informações pessoais com terceiros, exceto quando exigido por lei (ou por
-        ordem judicial, porque aí não tem jeito).
-        <br />
-        <br />
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Temporibus fugiat omnis enim iste, nulla
-        sunt soluta quibusdam ratione consectetur cum, quidem ex ipsa modi repellat dolor cumque eius, iusto
-        suscipit.
-        <br />
-        <br />
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Temporibus fugiat omnis enim iste, nulla
-        sunt soluta quibusdam ratione consectetur cum, quidem ex ipsa modi repellat dolor cumque eius, iusto
-        suscipit.
+        O acesso ao site implica aceitação integral destes Termos e da Política de Privacidade. Se
+        alguma condição não fizer sentido para você, recomendamos interromper o uso. Estes Termos
+        podem ser atualizados a qualquer momento para refletir mudanças no site ou na legislação; a
+        versão vigente é sempre a publicada nesta página.
       </p>
     ),
   },
   {
     id: "4",
-    heading: "4. Segurança",
+    heading: "4. Uso do Site",
     body: (
       <p>
-        Adotamos medidas de segurança para proteger seus dados, mas lembre-se: nem a internet é 100%
-        segura. Faça sua parte também. Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores,
-        earum dignissimos. Veniam beatae distinctio quis esse exercitationem ipsa saepe nulla blanditiis
-        fugiat doloremque. Ipsam ea iure quo quasi, necessitatibus quam.
+        Você pode navegar, ler e compartilhar links livremente. Não é permitido usar o site para fins
+        ilícitos, tentar comprometer sua segurança ou disponibilidade, inserir conteúdo malicioso ou
+        automatizar acessos de forma abusiva. Usos legítimos em educação, pesquisa e portfólio são
+        bem-vindos.
       </p>
     ),
   },
   {
     id: "5",
-    heading: "5. Contato",
+    heading: "5. Propriedade Intelectual",
     body: (
       <p>
-        Para dúvidas sobre privacidade, envie um e-mail para: privacidade@seudominio.com Lorem ipsum dolor
-        sit amet consectetur adipisicing elit. Eveniet esse exercitationem iusto vero facere ullam delectus
-        enim dolorem veritatis ut assumenda molestiae, repellat voluptatum libero perspiciatis veniam
-        debitis animi ipsa!
+        Os textos, imagens, ícones e o código deste portfólio pertencem ao autor, salvo quando
+        indicado o contrário. Você pode citar trechos com atribuição e link para a origem, mas não
+        pode reproduzir o conteúdo como se fosse seu nem usá-lo comercialmente sem permissão.
+        Tecnologias e marcas citadas (React, Vite, GitHub etc.) pertencem aos respectivos donos.
+      </p>
+    ),
+  },
+  {
+    id: "6",
+    heading: "6. Contato",
+    body: (
+      <p>
+        Dúvidas sobre estes Termos podem ser enviadas para arielro197@gmail.com. Também é possível
+        falar pelos canais listados na página de contato ou pelo GitHub em
+        github.com/ArielRBarros.
       </p>
     ),
   },

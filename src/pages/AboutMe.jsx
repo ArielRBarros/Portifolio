@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { aboutTabs, hobbies } from "../data/about.js";
 import useTypewriter from "../hooks/useTypewriter.js";
 import TypewriterText from "../components/TypewriterText.jsx";
+import TerminalBoot from "../components/TerminalBoot.jsx";
 import "../styles/about.css";
 
 function TerminalBody({ lines }) {
@@ -9,23 +10,41 @@ function TerminalBody({ lines }) {
   const typed = useTypewriter(lines, { instant });
   const renderedLines = typed.split("\n");
 
+  const complete = () => setInstant(true);
+
+  function handleKeyDown(event) {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    complete();
+  }
+
   return (
-    <div
-      className="terminal-body"
-      onClick={() => setInstant(true)}
-      title="Clique para completar o texto"
-      aria-live="polite"
-    >
-      {renderedLines.map((line, index) => (
-        <div
-          key={index}
-          className={line.trimStart().startsWith("$") ? "term-line term-cmd" : "term-line"}
-        >
-          {line || "\u00A0"}
-          {index === renderedLines.length - 1 && <span className="term-cursor" aria-hidden="true" />}
-        </div>
-      ))}
-    </div>
+    <>
+      {/* O texto completo é anunciado uma vez; as linhas digitadas ficam ocultas. */}
+      <span className="sr-only">{lines}</span>
+      <div
+        className="terminal-body"
+        onClick={complete}
+        onKeyDown={handleKeyDown}
+        role="button"
+        tabIndex={0}
+        title="Clique para completar o texto"
+        aria-label="Terminal: ative para completar o texto"
+      >
+        {renderedLines.map((line, index) => (
+          <div
+            key={index}
+            aria-hidden="true"
+            className={line.trimStart().startsWith("$") ? "term-line term-cmd" : "term-line"}
+          >
+            {line || "\u00A0"}
+            {index === renderedLines.length - 1 && (
+              <span className="term-cursor" aria-hidden="true" />
+            )}
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -69,18 +88,19 @@ function AboutPhoto() {
   );
 }
 
-export default function AboutMe() {
+export default function AboutMe({ titleAs: Title = "h1" }) {
   const [activeTab, setActiveTab] = useState(aboutTabs[0].id);
   const active = aboutTabs.find((tab) => tab.id === activeTab) ?? aboutTabs[0];
 
   return (
+    <TerminalBoot>
     <section className="about-me">
       <div className="about-shell">
         <header className="about-hero" data-aos="fade-up">
           <span className="about-eyebrow">&lt;sobre-mim /&gt;</span>
-          <h2 className="about-title">
+          <Title className="about-title">
             Olá, me chamo <strong>Ariel</strong>
-          </h2>
+          </Title>
           <TypewriterText
             as="p"
             className="about-role"
@@ -110,7 +130,7 @@ export default function AboutMe() {
         </header>
 
         <div className="about-grid">
-          <div className="about-terminal" data-aos="fade-right">
+          <div className="about-terminal" data-aos="fade-right" data-spotlight>
             <div className="terminal-bar">
               <span className="terminal-dot is-red" aria-hidden="true" />
               <span className="terminal-dot is-yellow" aria-hidden="true" />
@@ -139,7 +159,12 @@ export default function AboutMe() {
           <aside className="about-side">
             <AboutPhoto />
 
-            <div className="about-hobbies" data-aos="fade-up" data-aos-delay="100">
+            <div
+              className="about-hobbies"
+              data-aos="fade-up"
+              data-aos-delay="100"
+              data-spotlight
+            >
               <h3>Fora do código</h3>
               <ul>
                 {hobbies.map((hobby) => (
@@ -159,5 +184,6 @@ export default function AboutMe() {
         </blockquote>
       </div>
     </section>
+    </TerminalBoot>
   );
 }

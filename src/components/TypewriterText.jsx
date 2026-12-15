@@ -28,7 +28,9 @@ export default function TypewriterText({ text, as: Tag = "span", className = "",
           observer.disconnect();
         });
       },
-      { threshold: 0.4 }
+      // threshold 0 dispara assim que qualquer parte aparece: textos
+      // mais altos que a viewport nunca chegariam a 40% visível.
+      { threshold: 0, rootMargin: "0px 0px -10% 0px" }
     );
 
     observer.observe(element);

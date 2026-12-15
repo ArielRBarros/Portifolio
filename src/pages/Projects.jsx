@@ -1,13 +1,22 @@
 import projects from "../data/projects.js";
+import TypewriterText from "../components/TypewriterText.jsx";
+import TerminalBoot from "../components/TerminalBoot.jsx";
 import "../styles/projects.css";
 
-export default function Projects() {
+export default function Projects({ titleAs: Title = "h1" }) {
   return (
+    <TerminalBoot>
     <section className="projects-content">
       <div className="projects-header" data-aos="fade-up">
         <span className="projects-eyebrow">&lt;projetos /&gt;</span>
-        <h2>Projetos</h2>
-        <p>Uma seleção dos meus repositórios mais relevantes no GitHub.</p>
+        <Title>
+          <TypewriterText text="Projetos" speed={40} />
+        </Title>
+        <TypewriterText
+          as="p"
+          speed={14}
+          text="Uma seleção dos meus repositórios mais relevantes no GitHub."
+        />
       </div>
 
       <div className="projects-grid">
@@ -18,7 +27,7 @@ export default function Projects() {
             data-aos="fade-up"
             data-aos-delay={(index % 3) * 100}
           >
-            <article className="project-card">
+            <article className="project-card" data-spotlight>
               <div className="project-card-top">
                 <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
                 <h3>{project.name}</h3>
@@ -48,6 +57,7 @@ export default function Projects() {
 
       <a
         className="projects-all"
+        data-aos="fade-up"
         href="https://github.com/ArielRBarros"
         target="_blank"
         rel="noreferrer"
@@ -56,5 +66,6 @@ export default function Projects() {
         <img src="/assets/github.svg" alt="" />
       </a>
     </section>
+    </TerminalBoot>
   );
 }

@@ -1,0 +1,35 @@
+/* =========================================================
+   terminal.css - Entrada dos textos em estilo terminal
+   O TerminalBoot quebra cada texto em palavras e revela em
+   sequência. O wrapper usa display: contents.
+   ========================================================= */
+
+.terminal-word {
+    opacity: 0;
+    text-shadow: 0 0 10px rgba(18, 247, 214, 0.9);
+    /* O atraso de cada palavra vem inline (transition-delay). */
+    transition:
+        opacity 0.16s linear,
+        text-shadow 0.5s ease;
+}
+
+.terminal-boot.is-active .terminal-word {
+    opacity: 1;
+    text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .terminal-word {
+        opacity: 1;
+        text-shadow: none;
+        transition: none;
+    }
+}
+
+@media print {
+    .terminal-word {
+        opacity: 1;
+        text-shadow: none;
+        transition: none;
+    }
+}

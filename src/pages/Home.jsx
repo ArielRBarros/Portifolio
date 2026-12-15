@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import TypewriterText from "../components/TypewriterText.jsx";
+import TerminalBoot from "../components/TerminalBoot.jsx";
 import "../styles/home.css";
 
 const stack = ["HTML", "CSS", "JS", "REACT"];
@@ -20,29 +21,38 @@ const marqueeTechs = [
 
 export default function Home() {
   return (
+    <TerminalBoot>
     <section className="home">
       <div className="home-hero">
-        <div className="home-intro" data-aos="fade-up">
-          <span className="home-eyebrow">&lt;inicio /&gt;</span>
-          <h1 className="home-title">
+        <div className="home-intro">
+          <span className="home-eyebrow" data-aos="fade-up">
+            &lt;inicio /&gt;
+          </span>
+          <h1 className="home-title" data-aos="fade-up" data-aos-delay="80">
             Desenvolvedor
             <br />
-            <span className="home-title-accent">Front-End</span>
+            {/* O gradiente é aplicado no próprio span; quebrar em palavras
+                criaria spans transparentes sem o fundo do gradiente. */}
+            <span className="home-title-accent" data-terminal-skip>
+              Front-End
+            </span>
             <span className="home-cursor" aria-hidden="true">
               ▊
             </span>
           </h1>
-          <p className="home-subtitle">
+          <p className="home-subtitle" data-aos="fade-up" data-aos-delay="160">
             Olá, me chamo <strong>Ariel R. Barros</strong>.
           </p>
-          <TypewriterText
-            as="p"
-            className="home-lead"
-            speed={16}
-            text="Ajudo empresas a crescerem criando experiências web incríveis. Se você procura um desenvolvedor que gosta de entregar resultados, vamos conversar."
-          />
+          <div data-aos="fade-up" data-aos-delay="240">
+            <TypewriterText
+              as="p"
+              className="home-lead"
+              speed={16}
+              text="Ajudo empresas a crescerem criando experiências web incríveis. Se você procura um desenvolvedor que gosta de entregar resultados, vamos conversar."
+            />
+          </div>
 
-          <div className="home-actions">
+          <div className="home-actions" data-aos="fade-up" data-aos-delay="320">
             <Link to="/projetos" className="home-btn is-primary">
               Ver projetos
               <img src="/assets/Shape.svg" alt="" />
@@ -53,17 +63,26 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="home-stack" aria-label="Principais tecnologias">
+          <div
+            className="home-stack"
+            aria-label="Principais tecnologias"
+            data-aos="fade-up"
+            data-aos-delay="400"
+          >
             {stack.map((tech) => (
               <span key={tech}>{tech}</span>
             ))}
           </div>
         </div>
 
-        <div data-aos="fade-left">
-          <aside className="home-card">
+        <div data-aos="fade-left" data-aos-delay="200">
+          <aside className="home-card" data-spotlight>
             <div className="home-avatar">
-              <div className="home-avatar-img" role="img" aria-label="Avatar do Ariel"></div>
+              <div
+                className="home-avatar-img"
+                role="img"
+                aria-label="Foto de perfil de Ariel R. Barros"
+              ></div>
               <span className="home-status">
                 <span className="home-status-dot" aria-hidden="true" /> disponível
               </span>
@@ -109,5 +128,6 @@ export default function Home() {
         </div>
       </div>
     </section>
+    </TerminalBoot>
   );
 }

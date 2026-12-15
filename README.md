@@ -1,6 +1,6 @@
-# Portifolio
+# Portfólio
 
-Site pessoal de Ariel R. Barros, construído com React + Vite.
+Site pessoal de Ariel R. Barros, desenvolvedor Front-End, construído com React + Vite.
 
 Deploy: https://apresentacao-web.vercel.app
 
@@ -9,7 +9,8 @@ Deploy: https://apresentacao-web.vercel.app
 - **React 19** + **React Router 7** (navegação SPA)
 - **Vite 8** (dev server e build)
 - **Swiper** (carrossel da página de Skills)
-- CSS puro (tema escuro com animações e transições entre páginas)
+- **AOS** (animações de entrada ao rolar)
+- CSS puro (tema escuro, responsivo e com foco em acessibilidade)
 
 ## Como rodar
 
@@ -24,11 +25,14 @@ npm run preview  # serve o build localmente
 
 ```
 public/assets/       imagens, ícones e gifs
+scripts/             ferramentas de desenvolvimento (preview mobile)
 src/
-  components/        Header, Footer, Layout, ScrollProgress, LegalPage
-  hooks/             useReveal (animação ao rolar)
-  pages/             Home, AboutMe, Skills, Projects, Contact, Privacy, Terms
-  styles/            reset, menu, styles e animations
+  components/        Header, Footer, Layout, ScrollProgress, LegalPage, TypewriterText
+  data/              conteúdo de about, skills e projects
+  hooks/             useIsMobile, usePrefersReducedMotion, useTypewriter
+  pages/             Home, MobileHome, AboutMe, Skills, Projects, Contact, Privacy, Terms
+  styles/            reset, menu, styles, animations, home, about, skills, projects,
+                     contact, typewriter e responsive
   App.jsx            rotas
   main.jsx           entry point
 ```
@@ -37,4 +41,9 @@ src/
 
 `/` · `/sobre-mim` · `/skills` · `/projetos` · `/contato` · `/privacidade` · `/termos`
 
-No mobile (até 900px), as páginas principais se unem em uma **página única** em `/`, separada em blocos com scroll-snap e animação de transição entre eles; o menu vira âncoras com highlight da seção visível.
+## Mobile
+
+No mobile (até 900px), as páginas principais se unem em uma **página única** em `/`
+(MobileHome), separada em blocos com scroll-snap; o menu vira âncoras com highlight da seção
+visível. O hook `useIsMobile` alterna entre as rotas separadas (desktop) e a página única
+(mobile), e `responsive.css` concentra os ajustes desse layout.

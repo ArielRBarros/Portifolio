@@ -1,12 +1,61 @@
-import { useEffect } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Outlet, useLocation, useOutlet } from "react-router-dom";
 import AOS from "aos";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import ScrollProgress from "./ScrollProgress.jsx";
+import useIsMobile from "../hooks/useIsMobile.js";
+import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion.js";
+import useSpotlight from "../hooks/useSpotlight.js";
+
+// Duração da saída da página antiga antes de trocar o conteúdo.
+const EXIT_MS = 180;
 
 export default function Layout() {
   const location = useLocation();
+  const outlet = useOutlet();
+  const isMobile = useIsMobile();
+  const reducedMotion = usePrefersReducedMotion();
+
+  // Brilho que segue o ponteiro nos cards (desktop, com mouse).
+  useSpotlight();
+
+  // Rota exibida no <main>. Durante a transição ela ainda é a rota antiga,
+  // enquanto o Header já reflete a nova.
+  const [displayed, setDisplayed] = useState(() => ({
+    pathname: location.pathname,
+    element: outlet,
+  }));
+  const [leaving, setLeaving] = useState(false);
+
+  const outletRef = useRef(outlet);
+  outletRef.current = outlet;
+
+  // No mobile e com movimento reduzido a troca é imediata.
+  const animate = !isMobile && !reducedMotion;
+
+  useEffect(() => {
+    if (location.pathname !== displayed.pathname) {
+      if (!animate) {
+        setDisplayed({ pathname: location.pathname, element: outletRef.current });
+        setLeaving(false);
+        return;
+      }
+
+      setLeaving(true);
+      const id = window.setTimeout(() => {
+        setDisplayed({ pathname: location.pathname, element: outletRef.current });
+        setLeaving(false);
+      }, EXIT_MS);
+      return () => window.clearTimeout(id);
+    }
+
+    // Mesma rota: mantém o conteúdo exibido em sincronia com o outlet atual
+    // (ex.: quando a viewport alterna entre mobile e desktop).
+    if (!leaving && displayed.element !== outlet) {
+      setDisplayed({ pathname: location.pathname, element: outlet });
+    }
+  }, [location.pathname, outlet, animate, displayed.pathname, displayed.element, leaving]);
 
   // Animações de scroll (AOS)
   useEffect(() => {
@@ -18,13 +67,15 @@ export default function Layout() {
     });
   }, []);
 
-  // Recoleta os elementos a cada troca de rota.
+  // Recoleta os elementos quando o conteúdo exibido troca de fato.
   useEffect(() => {
     AOS.refreshHard();
-  }, [location.pathname]);
+  }, [displayed.pathname]);
 
   // Ao navegar: volta ao topo ou rola até o bloco indicado no hash.
   useEffect(() => {
+    if (location.pathname !== displayed.pathname) return;
+
     if (location.hash) {
       const id = decodeURIComponent(location.hash.slice(1));
       const element = document.getElementById(id);
@@ -33,14 +84,29 @@ export default function Layout() {
         return;
       }
     }
-    window.scrollTo(0, 0);
-  }, [location.pathname, location.hash]);
+
+    // Rolagem instantânea: o `html { scroll-behavior: smooth }` global
+    // animaria a troca de rota do ponto antigo até o topo.
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    } catch {
+      window.scrollTo(0, 0);
+    }
+    root.style.scrollBehavior = previous;
+  }, [displayed.pathname, location.pathname, location.hash]);
 
   return (
     <>
       <Header />
-      <main id="main-content" className="main-content" key={location.pathname}>
-        <Outlet />
+      <main
+        id="main-content"
+        className={`main-content${leaving ? " is-leaving" : ""}`}
+        key={displayed.pathname}
+      >
+        {displayed.element}
       </main>
       <Footer />
       <ScrollProgress />
