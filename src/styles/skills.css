@@ -53,7 +53,7 @@
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 32px;
     width: 100%;
     max-width: 1100px;
@@ -62,6 +62,7 @@
 
 .skills-group-wrap {
     display: flex;
+    min-width: 0;
 }
 
 .skills-group {
@@ -151,6 +152,13 @@
     width: 18px;
     height: 18px;
     object-fit: contain;
+}
+
+/* Logos rasterizados (JPEG) vêm com fundo branco: viram um selo. */
+.skills-chips img.is-raster {
+    padding: 1px;
+    border-radius: 4px;
+    background-color: var(--white-);
 }
 
 /* ---------- Carrossel ---------- */

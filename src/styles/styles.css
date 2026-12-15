@@ -17,6 +17,8 @@
     font-family: "Ubuntu", sans-serif;
 
     height: fit-content;
+    /* Animações de entrada com translateX não podem gerar scroll lateral. */
+    overflow-x: clip;
 }
 
 .content {

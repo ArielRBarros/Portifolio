@@ -19,9 +19,13 @@ export const skillGroups = [
       "A stack que roda este site: Vite no build e dev server, React Router nas rotas, Swiper no carrossel e Git/GitHub no versionamento.",
     items: [
       { name: "Vite", icon: "/assets/vite-icon.svg" },
-      { name: "React Router" },
-      { name: "Swiper" },
-      { name: "Git" },
+      {
+        name: "React Router",
+        icon: "/assets/react-router-logo.jpg",
+        iconClassName: "is-raster",
+      },
+      { name: "Swiper", icon: "/assets/swiper-logo.svg" },
+      { name: "Git", icon: "/assets/Git-Icon-White.svg" },
       { name: "GitHub", icon: "/assets/github.svg" },
     ],
   },

@@ -45,7 +45,7 @@ export default function Skills({ titleAs: Title = "h1" }) {
               <ul className="skills-chips">
                 {group.items.map((item) => (
                   <li key={item.name}>
-                    {item.icon && <img src={item.icon} alt="" />}
+                    {item.icon && <img src={item.icon} alt="" className={item.iconClassName} />}
                     {item.name}
                   </li>
                 ))}
